@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>D'Voyage Soccer Academy - Portal Resmi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-200 min-h-screen flex justify-center">
+
+    <!-- MOBILE APP SHELL -->
+    <div id="app-shell" class="w-full max-w-md bg-slate-50 min-h-screen shadow-2xl relative flex flex-col overflow-x-hidden">
+
+        <!-- ========================================== -->
+        <!-- 1. SCREEN LOGIN PORTAL                     -->
+        <!-- ========================================== -->
+        <div id="login-screen" class="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#04183d] via-[#072559] to-[#04183d] text-white p-5">
+            <!-- Header Logo -->
+            <div class="pt-6 pb-4 text-center flex flex-col items-center">
+                <div class="w-24 h-24 rounded-3xl bg-[#04183d] border-2 border-amber-400/70 shadow-xl shadow-amber-500/10 flex items-center justify-center p-2 mb-3">
+                    <!-- Custom Gold Shield SVG Logo -->
+                    <svg viewBox="0 0 120 130" class="w-full h-full">
+                        <defs>
+                            <linearGradient id="goldGradLogin" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fef08a"/>
+                                <stop offset="45%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#b45309"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M60 6 L108 24 L108 66 C108 96 86 116 60 124 C34 116 12 96 12 66 L12 24 Z" fill="#04183d" stroke="url(#goldGradLogin)" stroke-width="5"/>
+                        <path d="M60 14 L100 29 L100 65 C100 90 82 108 60 115 C38 108 20 90 20 65 L20 29 Z" fill="none" stroke="url(#goldGradLogin)" stroke-width="1.5" opacity="0.8"/>
+                        <path d="M36 32 L62 32 C82 32 90 45 86 64 C82 81 66 88 46 88 L36 88 L36 74 L48 74 C62 74 71 69 73 59 C75 49 68 44 55 44 L48 44 L48 64 L36 64 Z" fill="url(#goldGradLogin)"/>
+                        <path d="M24 85 Q52 54 94 35 Q58 60 34 88 Z" fill="#fef08a"/>
+                        <polygon points="94,25 96,32 103,34 96,36 94,43 92,36 85,34 92,32" fill="#fef08a"/>
+                        <circle cx="60" cy="96" r="11" fill="url(#goldGradLogin)"/>
+                        <polygon points="60,91 64,94 62,99 58,99 56,94" fill="#04183d"/>
+                        <line x1="28" y1="93" x2="45" y2="95" stroke="url(#goldGradLogin)" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="92" y1="93" x2="75" y2="95" stroke="url(#goldGradLogin)" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-wider text-amber-300">D'VOYAGE</h1>
+                <p class="text-[11px] font-bold tracking-[0.25em] text-amber-100/80 uppercase mt-0.5">Soccer Academy Portal</p>
+            </div>
+
+            <!-- Login Card -->
+            <div class="bg-white text-slate-800 rounded-3xl p-5 shadow-2xl border border-amber-200">
+                <!-- Role Switcher Tabs -->
+                <div class="bg-slate-100 p-1 rounded-xl flex items-center mb-5">
+                    <button type="button" id="tab-login-parent" onclick="setLoginRole('parent')" class="flex-1 py-2.5 text-xs font-bold rounded-lg bg-white text-[#04183d] shadow-sm transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-amber-600"></i>
+                        <span>Orang Tua</span>
+                    </button>
+                    <button type="button" id="tab-login-admin" onclick="setLoginRole('admin')" class="flex-1 py-2.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-600"></i>
+                        <span>Admin / Pelatih</span>
+                    </button>
+                </div>
+
+                <!-- Form Login Orang Tua -->
+                <form id="form-login-parent" onsubmit="handleParentLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor HP / ID Pemain Terdaftar</label>
+                        <div class="relative">
+                            <i data-lucide="phone" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                            <input type="text" id="login-parent-phone" value="081234567890" required placeholder="Contoh: 081234567890" class="w-full pl-10 pr-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-amber-500 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">PIN Akses 6 Digit</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                            <input type="password" id="login-parent-pin" value="123456" maxlength="6" required placeholder="••••••" class="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold tracking-widest focus:outline-none focus:border-amber-500 focus:bg-white">
+                            <button type="button" onclick="toggleParentPinVisibility()" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600">
+                                <i id="pin-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-[#04183d] font-extrabold text-sm shadow-lg shadow-amber-500/25 transition-all flex items-center justify-center gap-2">
+                        <span>Masuk Portal Orang Tua</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-[11px] text-amber-900">
+                        <p class="font-bold mb-0.5">Akun Demo Orang Tua:</p>
+                        <p>• Arkan: <span class="font-mono font-bold">081234567890</span> | PIN: <span class="font-mono font-bold">123456</span></p>
+                        <p>• Rafa: <span class="font-mono font-bold">081298765432</span> | PIN: <span class="font-mono font-bold">654321</span></p>
+                    </div>
+                </form>
+
+                <!-- Form Login Admin / Pelatih -->
+                <form id="form-login-admin" onsubmit="handleAdminLogin(event)" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">ID Pelatih / Admin</label>
+                        <div class="relative">
+                            <i data-lucide="badge-check" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                            <input type="text" id="login-admin-id" value="COACH-BIMA" required placeholder="COACH-BIMA" class="w-full pl-10 pr-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold uppercase focus:outline-none focus:border-amber-500 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi</label>
+                        <div class="relative">
+                            <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                            <input type="password" id="login-admin-pass" value="admin123" required placeholder="••••••••" class="w-full pl-10 pr-3.5 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-amber-500 focus:bg-white">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-[#04183d] hover:bg-[#072559] text-amber-300 font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <span>Masuk Panel Pelatih</span>
+                        <i data-lucide="shield" class="w-4 h-4"></i>
+                    </button>
+
+                    <div class="bg-slate-100 rounded-xl p-3 text-[11px] text-slate-600">
+                        <p class="font-bold text-slate-700">Akses Default Pelatih:</p>
+                        <p>ID: <span id="login-hint-admin-id" class="font-mono font-bold">COACH-BIMA</span> | Sandi: <span id="login-hint-admin-pass" class="font-mono font-bold">admin123</span></p>
+                    </div>
+                </form>
+
+                <!-- Indikator Status Server Cloud di Layar Login -->
+                <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-[11px]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 font-semibold">Status Server Akademi:</span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="login-cloud-status" class="font-bold text-amber-600 flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+                                <span>Menghubungkan...</span>
+                            </span>
+                            <button type="button" onclick="runServerDiagnostic()" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[10px]">
+                                Tes Koneksi
+                            </button>
+                        </div>
+                    </div>
+                    <p id="login-diagnostic-msg" class="hidden text-[10px] leading-snug p-2 rounded-lg bg-slate-100 text-slate-700 font-medium"></p>
+                </div>
+            </div>
+
+            <p class="text-center text-[11px] text-amber-200/60 pb-2">© 2026 D'Voyage Soccer Academy • Youth Development System</p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 2. MAIN PORTAL CONTAINER (PARENT & ADMIN)  -->
+        <!-- ========================================== -->
+        <div id="main-portal-container" class="hidden flex-1 flex flex-col pb-20">
+
+            <!-- Role Switcher Banner (Visible only when Admin is logged in) -->
+            <div id="role-banner" class="bg-[#04183d] text-white px-4 py-2 flex items-center justify-between text-xs border-b border-amber-500/30">
+                <span id="role-banner-text" class="font-bold text-amber-300">Mode: Portal Orang Tua</span>
+                <div class="flex items-center space-x-1 bg-white/10 p-0.5 rounded-full">
+                    <button type="button" id="btn-role-parent" onclick="switchRole('parent')" class="px-2.5 py-1 rounded-full font-bold bg-gradient-to-r from-amber-500 to-yellow-500 text-[#04183d] shadow-sm transition-all">Orang Tua</button>
+                    <button type="button" id="btn-role-admin" onclick="switchRole('admin')" class="px-2.5 py-1 rounded-full font-semibold text-amber-200 hover:text-white transition-all">Panel Admin</button>
+                </div>
+            </div>
+
+            <!-- Top Academy Header -->
+            <header class="bg-gradient-to-br from-[#04183d] via-[#072559] to-[#0a3173] text-white px-4 pt-4 pb-6 rounded-b-3xl shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-[#04183d] border border-amber-400/70 p-1 flex items-center justify-center shadow">
+                            <svg viewBox="0 0 120 130" class="w-full h-full">
+                                <path d="M60 6 L108 24 L108 66 C108 96 86 116 60 124 C34 116 12 96 12 66 L12 24 Z" fill="#04183d" stroke="#f59e0b" stroke-width="6"/>
+                                <path d="M36 32 L62 32 C82 32 90 45 86 64 C82 81 66 88 46 88 L36 88 Z" fill="#fbbf24"/>
+                                <circle cx="60" cy="96" r="11" fill="#fbbf24"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="font-extrabold text-sm tracking-wider text-amber-300 leading-tight">D'VOYAGE</h1>
+                            <p class="text-[10px] text-amber-100/80 uppercase tracking-widest font-semibold">Soccer Academy</p>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="logoutApp()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/80 text-white text-xs font-bold flex items-center gap-1.5 transition-all border border-white/15">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Keluar</span>
+                    </button>
+                </div>
+
+                <!-- Bar Status Koneksi Live di Portal Utama -->
+                <div class="mb-3 px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 flex items-center justify-between text-[11px]">
+                    <span id="portal-cloud-status" class="text-amber-200 font-semibold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+                        <span>Menyambungkan server...</span>
+                    </span>
+                    <button type="button" onclick="forceSyncNow()" class="text-amber-300 hover:text-white font-bold underline flex items-center gap-1">
+                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                        <span>Sinkronkan</span>
+                    </button>
+                </div>
+
+                <!-- Player Profile Card -->
+                <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-[#04183d] rounded-2xl p-3.5 shadow-md flex items-center justify-between">
+                    <div class="flex items-center space-x-3 min-w-0">
+                        <img id="child-avatar" src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/150x150/04183d/fbbf24?text=DVA'" alt="Foto Pemain" class="w-14 h-14 rounded-2xl object-cover border-2 border-[#04183d] shadow-sm flex-shrink-0">
+                        <div class="min-w-0">
+                            <div class="flex items-center space-x-1.5">
+                                <span id="child-age-group" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#04183d] text-amber-300">U-12 Elite</span>
+                                <span id="child-jersey" class="text-xs font-black text-[#04183d]">#8</span>
+                            </div>
+                            <h2 id="child-name" class="font-extrabold text-base truncate mt-0.5">Arkan Pratama</h2>
+                            <p id="child-position" class="text-xs font-bold text-[#04183d]/80 truncate">Central Midfielder (CM)</p>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-switch-child" onclick="switchChild()" class="px-2.5 py-2 rounded-xl bg-[#04183d] text-amber-300 hover:bg-slate-900 text-[11px] font-bold flex flex-col items-center justify-center flex-shrink-0 ml-2 shadow">
+                        <i data-lucide="repeat" class="w-3.5 h-3.5 mb-0.5"></i>
+                        <span>Ganti</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT AREA -->
+            <main class="px-4 pt-4 flex-1">
+
+                <!-- ====================================== -->
+                <!-- A. PARENT PORTAL VIEW                  -->
+                <!-- ====================================== -->
+                <div id="parent-portal-view" class="space-y-4">
+
+                    <!-- TAB 1: BERANDA (HOME) -->
+                    <section id="section-home" class="space-y-4 animate-fade-in">
+                        <!-- Summary Metrics -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-bold text-slate-500">Kehadiran Bulan Ini</span>
+                                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <p id="home-attendance-rate" class="text-2xl font-extrabold text-slate-800">92%</p>
+                                <p id="home-attendance-sub" class="text-[11px] text-emerald-600 font-semibold mt-0.5">22 dari 24 sesi hadir</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-bold text-slate-500">Skor Rata-Rata</span>
+                                    <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                                        <i data-lucide="award" class="w-4 h-4"></i>
+                                    </div>
+                                </div>
+                                <p id="home-avg-score" class="text-2xl font-extrabold text-amber-600">8.4 / 10</p>
+                                <p class="text-[11px] text-slate-500 font-semibold mt-0.5">Evaluasi Radar Aktif</p>
+                            </div>
+                        </div>
+
+                        <!-- Next Training Session Card -->
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Jadwal Terdekat</span>
+                                <button type="button" onclick="switchTab('schedule')" class="text-xs font-bold text-amber-700 hover:underline">Lihat Semua</button>
+                            </div>
+                            <h3 id="home-next-session-title" class="font-extrabold text-slate-800 text-sm">Ball Mastery & Passing Progression</h3>
+                            <p id="home-next-session-time" class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-600"></i>
+                                <span>Rabu, 2 Des 2026 • 16:00 - 18:00 WIB</span>
+                            </p>
+                        </div>
+
+                        <!-- Coach Evaluation Note -->
+                        <div class="bg-gradient-to-br from-[#04183d] to-[#0a2d6b] text-white rounded-2xl p-4 shadow-md">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <i data-lucide="message-square-quote" class="w-4 h-4 text-amber-400"></i>
+                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Catatan Pelatih Kepala</span>
+                            </div>
+                            <p id="home-coach-note" class="text-xs text-slate-100 leading-relaxed italic">
+                                "Arkan menunjukkan peningkatan luar biasa dalam visi bermain dan akurasi umpan terobosan minggu ini."
+                            </p>
+                            <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                <span id="home-coach-name" class="font-bold text-amber-300">Coach Bima Sakti</span>
+                                <button type="button" onclick="switchTab('report')" class="text-white font-semibold underline">Buka Grafik Radar →</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 2: JADWAL LATIHAN (SCHEDULE) -->
+                    <section id="section-schedule" class="hidden space-y-3 animate-fade-in">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="font-extrabold text-slate-800 text-base">Jadwal Latihan & Match</h2>
+                                <p class="text-xs text-slate-500">Agenda resmi D'Voyage Academy</p>
+                            </div>
+                            <button type="button" onclick="openLeaveModal()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#04183d] font-bold text-xs shadow-sm flex items-center gap-1.5">
+                                <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                                <span>Ajukan Izin</span>
+                            </button>
+                        </div>
+
+                        <!-- Filter Pills -->
+                        <div class="flex space-x-2 overflow-x-auto no-scrollbar py-1">
+                            <button type="button" id="filter-all" onclick="filterSchedule('all')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-amber-500 to-yellow-500 text-[#04183d] shadow-sm whitespace-nowrap">Semua Agenda</button>
+                            <button type="button" id="filter-regular" onclick="filterSchedule('regular')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">Latihan Rutin</button>
+                            <button type="button" id="filter-match" onclick="filterSchedule('match')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap">Pertandingan</button>
+                        </div>
+
+                        <div id="schedule-list" class="space-y-2.5"></div>
+                    </section>
+
+                    <!-- TAB 3: ABSENSI KEHADIRAN (ATTENDANCE) -->
+                    <section id="section-attendance" class="hidden space-y-4 animate-fade-in">
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                            <div class="flex justify-between items-end mb-2">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-500">Persentase Kehadiran</p>
+                                    <h3 id="att-total-percent" class="text-2xl font-extrabold text-slate-800">92%</h3>
+                                </div>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">Disiplin Baik</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden mb-4">
+                                <div id="att-progress-bar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 92%"></div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-center">
+                                <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100">
+                                    <p id="att-present-count" class="text-lg font-extrabold text-emerald-700">22</p>
+                                    <p class="text-[11px] font-semibold text-emerald-600">Hadir</p>
+                                </div>
+                                <div class="bg-amber-50/70 p-2.5 rounded-xl border border-amber-100">
+                                    <p id="att-excused-count" class="text-lg font-extrabold text-amber-700">1</p>
+                                    <p class="text-[11px] font-semibold text-amber-600">Izin/Sakit</p>
+                                </div>
+                                <div class="bg-rose-50/70 p-2.5 rounded-xl border border-rose-100">
+                                    <p id="att-absent-count" class="text-lg font-extrabold text-rose-700">1</p>
+                                    <p class="text-[11px] font-semibold text-rose-600">Alfa</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-extrabold text-slate-800 text-sm mb-2.5">Riwayat Kehadiran Sesi</h3>
+                            <div id="attendance-history-list" class="space-y-2"></div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 4: RAPOR & GRAFIK RADAR (REPORT) -->
+                    <section id="section-report" class="hidden space-y-4 animate-fade-in">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="font-extrabold text-slate-800 text-base">Rapor Perkembangan</h2>
+                                <p class="text-xs text-slate-500">Analisis 6 Aspek Utama Pemain</p>
+                            </div>
+                            <button type="button" id="btn-download-pdf" onclick="printReportPDF()" class="px-3 py-2 rounded-xl bg-[#04183d] hover:bg-slate-800 text-amber-300 font-bold text-xs shadow flex items-center gap-1.5 transition-all">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                <span>Cetak PDF</span>
+                            </button>
+                        </div>
+
+                        <!-- Month Selector -->
+                        <div class="bg-white p-1.5 rounded-xl border border-slate-200 flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-600 pl-2">Periode Penilaian:</span>
+                            <select onchange="changeReportMonth(this.value)" class="bg-amber-50 text-amber-900 font-bold text-xs px-3 py-1.5 rounded-lg border border-amber-200 focus:outline-none">
+                                <option value="Nov 2026">Nov 2026</option>
+                                <option value="Okt 2026">Okt 2026</option>
+                                <option value="Sep 2026">Sep 2026</option>
+                            </select>
+                        </div>
+
+                        <!-- Radar Chart Card -->
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Grafik Radar Atribut</h3>
+                                <div class="flex items-center space-x-3 text-[10px] font-bold">
+                                    <span class="flex items-center gap-1 text-amber-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Bulan Ini</span>
+                                    <span class="flex items-center gap-1 text-slate-400"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span> Bulan Lalu</span>
+                                </div>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="radarChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Attribute Breakdown Bars -->
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                            <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Rincian Skor Atribut (Skala 1–10)</h3>
+                            <div id="attribute-breakdown-list" class="space-y-3"></div>
+                        </div>
+
+                        <!-- Summary & Target Next Month -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+                            <h4 class="text-xs font-extrabold text-amber-900 uppercase">Ringkasan Evaluasi Pelatih</h4>
+                            <p id="report-summary-text" class="text-xs text-slate-700 leading-relaxed"></p>
+                            <div class="pt-2 border-t border-amber-200/70">
+                                <p class="text-[11px] font-bold text-amber-800">Fokus Latihan Bulan Depan:</p>
+                                <p id="report-focus-next" class="text-xs text-slate-700 mt-0.5"></p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- B. ADMIN / COACH PANEL VIEW            -->
+                <!-- ====================================== -->
+                <div id="admin-portal-view" class="hidden space-y-4 animate-fade-in">
+                    <!-- Admin Sub-Tabs -->
+                    <div class="grid grid-cols-5 gap-1 bg-slate-200/80 p-1 rounded-xl">
+                        <button type="button" id="admin-tab-attendance" onclick="switchAdminSubTab('attendance')" class="py-2 px-1 text-[10px] font-bold rounded-lg bg-white text-amber-700 shadow-sm transition-all flex items-center justify-center">
+                            <span>Absensi</span>
+                        </button>
+                        <button type="button" id="admin-tab-report" onclick="switchAdminSubTab('report')" class="py-2 px-1 text-[10px] font-bold rounded-lg text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center">
+                            <span>Rapor</span>
+                        </button>
+                        <button type="button" id="admin-tab-schedule" onclick="switchAdminSubTab('schedule')" class="py-2 px-1 text-[10px] font-bold rounded-lg text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center">
+                            <span>Jadwal</span>
+                        </button>
+                        <button type="button" id="admin-tab-parent" onclick="switchAdminSubTab('parent')" class="py-2 px-1 text-[10px] font-bold rounded-lg text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center">
+                            <span>Siswa</span>
+                        </button>
+                        <button type="button" id="admin-tab-admins" onclick="switchAdminSubTab('admins')" class="py-2 px-1 text-[10px] font-bold rounded-lg text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center">
+                            <span>Admin</span>
+                        </button>
+                    </div>
+
+                    <!-- ADMIN 1: INPUT ABSENSI -->
+                    <form id="admin-sec-attendance" onsubmit="handleAdminAttendance(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <h3 class="font-extrabold text-slate-800 text-sm">Catat Kehadiran Siswa Aktif</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Sesi</label>
+                            <input type="text" id="admin-att-date" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Materi / Nama Sesi Latihan</label>
+                            <input type="text" id="admin-att-session" required placeholder="Contoh: Passing & Finishing Drill" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Status Kehadiran</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="admin-att-status" value="Hadir" checked class="peer hidden">
+                                    <div class="py-2 text-center rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-emerald-500 peer-checked:text-white peer-checked:border-emerald-500">Hadir</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="admin-att-status" value="Izin" class="peer hidden">
+                                    <div class="py-2 text-center rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500">Izin</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="admin-att-status" value="Alfa" class="peer hidden">
+                                    <div class="py-2 text-center rounded-xl border border-slate-200 text-xs font-bold text-slate-600 peer-checked:bg-rose-500 peer-checked:text-white peer-checked:border-rose-500">Alfa</div>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Catatan Singkat (Opsional)</label>
+                            <input type="text" id="admin-att-note" placeholder="Contoh: Tepat waktu / Izin sakit" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#04183d] font-extrabold text-xs shadow">
+                            Simpan Kehadiran
+                        </button>
+                    </form>
+
+                    <!-- ADMIN 2: INPUT RAPOR & RADAR -->
+                    <form id="admin-sec-report" onsubmit="handleAdminReport(event)" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <h3 class="font-extrabold text-slate-800 text-sm">Update Nilai Grafik Radar (1.0 – 10.0)</h3>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Teknik</label>
+                                <input type="number" step="0.1" min="1" max="10" id="score-teknik" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Passing</label>
+                                <input type="number" step="0.1" min="1" max="10" id="score-passing" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Kecepatan</label>
+                                <input type="number" step="0.1" min="1" max="10" id="score-kecepatan" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Taktikal</label>
+                                <input type="number" step="0.1" min="1" max="10" id="score-taktikal" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Fisik</label>
+                                <input type="number" step="0.1" min="1" max="10" id="score-fisik" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Mentalitas</label>
+                                <input type="number" step="0.1" min="1" max="10" id="score-mentalitas" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Catatan Evaluasi Pelatih</label>
+                            <textarea id="admin-coach-note" rows="3" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#04183d] font-extrabold text-xs shadow">
+                            Simpan Rapor & Perbarui Grafik
+                        </button>
+                    </form>
+
+                    <!-- ADMIN 3: TAMBAH JADWAL -->
+                    <form id="admin-sec-schedule" onsubmit="handleAdminSchedule(event)" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <h3 class="font-extrabold text-slate-800 text-sm">Terbitkan Jadwal Latihan / Match</h3>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Judul Agenda</label>
+                            <input type="text" id="admin-sched-title" required placeholder="Contoh: Tactical Pressing & Small Sided Game" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
+                                <select id="admin-sched-type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                                    <option value="regular">Latihan Rutin</option>
+                                    <option value="match">Pertandingan</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Hari & Tanggal</label>
+                                <input type="text" id="admin-sched-day" required placeholder="Kamis, 10 Des 2026" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Waktu</label>
+                                <input type="text" id="admin-sched-time" required placeholder="16:00 - 18:00 WIB" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Lokasi Lapangan</label>
+                                <input type="text" id="admin-sched-field" required placeholder="Lapangan Sintetis A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#04183d] font-extrabold text-xs shadow">
+                            Terbitkan Jadwal
+                        </button>
+                    </form>
+
+                    <!-- ADMIN 4: KELOLA SISWA & AKUN ORANG TUA -->
+                    <div id="admin-sec-parent" class="hidden space-y-4">
+                        <!-- Form Tambah Siswa Baru -->
+                        <form id="form-add-new-student" onsubmit="handleAddNewStudent(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-amber-300 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-extrabold text-slate-800 text-sm">Tambah Siswa & Orang Tua Baru</h3>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Pendaftaran</span>
+                            </div>
+
+                            <!-- Input Foto Anak Baru -->
+                            <div class="flex items-center space-x-3 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/70">
+                                <img id="new-student-avatar-preview" src="https://placehold.co/120x120/fef3c7/b45309?text=Foto" alt="Preview Foto" class="w-12 h-12 rounded-full object-cover border-2 border-amber-400 flex-shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Foto Profil Anak</label>
+                                    <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'new-student-avatar-preview', 'new-student-avatar-data')" class="block w-full text-[11px] text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-500 file:text-[#04183d] hover:file:bg-amber-600">
+                                    <input type="hidden" id="new-student-avatar-data" value="">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Lengkap Siswa</label>
+                                    <input type="text" id="new-student-name" required placeholder="Nama Anak" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kelompok Usia</label>
+                                    <select id="new-student-age" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                                        <option value="U-8 Academy Grassroots">U-8 Grassroots</option>
+                                        <option value="U-9 Academy Grassroots">U-9 Grassroots</option>
+                                        <option value="U-10 Academy Development">U-10 Development</option>
+                                        <option value="U-11 Academy Development">U-11 Development</option>
+                                        <option value="U-12 Elite Squad">U-12 Elite</option>
+                                        <option value="U-13 Youth Elite">U-13 Youth Elite</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Posisi Bermain</label>
+                                <input type="text" id="new-student-pos" required placeholder="Contoh: Striker (ST) / Goalkeeper (GK)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Orang Tua</label>
+                                    <input type="text" id="new-parent-name" required placeholder="Bpk. / Ibu ..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">No. HP Login Ortu</label>
+                                    <input type="tel" id="new-parent-phone" required placeholder="0812xxxxxxxx" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Buat PIN Login Ortu (6 Digit Angka)</label>
+                                <input type="text" id="new-parent-pin" maxlength="6" required placeholder="Contoh: 123456" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold tracking-widest">
+                            </div>
+
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#04183d] hover:bg-slate-800 text-amber-300 font-extrabold text-xs shadow">
+                                + Daftarkan Siswa & Akun Ortu
+                            </button>
+                        </form>
+
+                        <!-- Daftar Siswa Terdaftar -->
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                            <h4 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Daftar Siswa & Nomor HP Terdaftar</h4>
+                            <div id="admin-student-list" class="space-y-2"></div>
+                        </div>
+
+                        <!-- Edit Data & Foto Siswa Aktif -->
+                        <form onsubmit="handleAdminParentSave(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                            <h4 class="font-extrabold text-slate-800 text-xs">Edit Akun & Foto: <span id="admin-edit-student-label" class="text-amber-600">Arkan Pratama</span></h4>
+
+                            <div class="flex items-center space-x-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <img id="admin-edit-avatar-preview" src="" alt="Foto" class="w-11 h-11 rounded-full object-cover border border-amber-400">
+                                <div class="flex-1 min-w-0">
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Ganti Foto Anak</label>
+                                    <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'admin-edit-avatar-preview', 'admin-edit-avatar-data')" class="block w-full text-[11px] text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-100 file:text-amber-800">
+                                    <input type="hidden" id="admin-edit-avatar-data" value="">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Wali Murid</label>
+                                <input type="text" id="admin-parent-name" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Kelompok Usia Siswa</label>
+                                <select id="admin-edit-student-age" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                                    <option value="U-8 Academy Grassroots">U-8 Grassroots</option>
+                                    <option value="U-9 Academy Grassroots">U-9 Grassroots</option>
+                                    <option value="U-10 Academy Development">U-10 Development</option>
+                                    <option value="U-11 Academy Development">U-11 Development</option>
+                                    <option value="U-12 Elite Squad">U-12 Elite</option>
+                                    <option value="U-13 Youth Elite">U-13 Youth Elite</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">No. HP Orang Tua</label>
+                                    <input type="tel" id="admin-parent-phone" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">PIN Login (6 Digit)</label>
+                                    <input type="text" id="admin-parent-pin" maxlength="6" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold tracking-widest">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#04183d] font-extrabold text-xs shadow">
+                                Simpan Perubahan Akun & Foto
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- ADMIN 5: KELOLA AKUN ADMIN / PELATIH -->
+                    <div id="admin-sec-admins" class="hidden space-y-4">
+                        <!-- Edit Akun Admin yang Sedang Login -->
+                        <form onsubmit="handleUpdateCurrentAdmin(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-amber-300 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-extrabold text-slate-800 text-sm">Edit Akun Admin / Pelatih Aktif</h3>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Keamanan</span>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Lengkap Pelatih / Admin</label>
+                                <input type="text" id="edit-admin-name" required placeholder="Contoh: Coach Bima Sakti" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">ID Login Admin</label>
+                                    <input type="text" id="edit-admin-id" required placeholder="COACH-BIMA" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold uppercase">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi Baru</label>
+                                    <input type="text" id="edit-admin-pass" required placeholder="Minimal 6 karakter" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#04183d] font-extrabold text-xs shadow">
+                                Simpan Perubahan Akun Admin
+                            </button>
+                        </form>
+
+                        <!-- Tambah Akun Pelatih / Admin Baru -->
+                        <form id="form-add-new-admin" onsubmit="handleAddNewAdmin(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                            <h4 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">+ Tambah Akun Pelatih / Staf Admin</h4>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pelatih / Staf</label>
+                                <input type="text" id="new-admin-name" required placeholder="Contoh: Coach Dimas Anggara" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">ID Login Baru</label>
+                                    <input type="text" id="new-admin-id" required placeholder="COACH-DIMAS" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold uppercase">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Sandi</label>
+                                    <input type="text" id="new-admin-pass" required placeholder="Sandi login" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#04183d] hover:bg-slate-800 text-amber-300 font-extrabold text-xs shadow">
+                                Tambahkan Akun Admin
+                            </button>
+                        </form>
+
+                        <!-- Daftar Akun Admin Terdaftar -->
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2">
+                            <h4 class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Daftar Akun Admin & Pelatih</h4>
+                            <div id="admin-accounts-list" class="space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Reset & Cloud Status Footer -->
+                    <div class="bg-[#04183d] text-white rounded-2xl p-4 border border-amber-400/40 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="cloud" class="w-4 h-4 text-amber-400"></i>
+                                <span class="text-xs font-bold text-amber-300">Status Sinkronisasi Database</span>
+                            </div>
+                            <span id="cloud-sync-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Lokal Perangkat</span>
+                        </div>
+
+                        <!-- Form Koneksi Firebase Langsung dari Aplikasi -->
+                        <div class="bg-white/5 rounded-xl p-3 border border-white/10 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-amber-200">Hubungkan Server Cloud (Firebase)</span>
+                                <button type="button" onclick="toggleFirebaseSetupBox()" class="text-[10px] font-bold underline text-amber-300 hover:text-white">Atur Kunci</button>
+                            </div>
+                            <p id="cloud-sync-detail" class="text-[10px] text-slate-300 leading-relaxed">Tempel kode <code>firebaseConfig</code> dari Firebase Console agar data sinkron otomatis antar semua HP.</p>
+
+                            <div id="firebase-setup-box" class="hidden space-y-2 pt-1">
+                                <textarea id="input-firebase-config-raw" rows="4" placeholder='Tempel isi firebaseConfig di sini, contoh:
+{
+  apiKey: "AIzaSy...",
+  authDomain: "dvoyage.firebaseapp.com",
+  projectId: "dvoyage",
+  appId: "1:123:web:abc"
+}' class="w-full p-2.5 rounded-lg bg-slate-900/90 border border-amber-400/40 text-[11px] font-mono text-amber-100 focus:outline-none"></textarea>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="saveAndConnectFirebase()" class="flex-1 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-[#04183d] font-extrabold text-[11px]">
+                                        Simpan & Hubungkan Online
+                                    </button>
+                                    <button type="button" onclick="clearCustomFirebaseConfig()" class="px-2.5 py-2 rounded-lg bg-white/10 hover:bg-rose-500/80 text-white font-bold text-[11px]">
+                                        Hapus
+                                    </button>
+                                </div>
+                                <button type="button" onclick="copyConfiguredHtmlForNetlify()" class="w-full py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 font-bold text-[11px] flex items-center justify-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Salin Kode HTML Permanen (Untuk Semua HP)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1 border-t border-white/10">
+                            <p class="text-[11px] text-slate-300">Reset data kembali ke pengaturan demo awal:</p>
+                            <button type="button" onclick="resetDemoData()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500 text-white font-bold text-[11px] transition">
+                                Reset Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- BOTTOM NAVIGATION BAR (PARENT PORTAL) -->
+            <nav id="parent-bottom-nav" class="fixed bottom-0 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40 shadow-lg">
+                <button type="button" id="nav-home" onclick="switchTab('home')" class="flex flex-col items-center justify-center py-1 px-3 text-amber-600 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[10px] font-bold">Beranda</span>
+                </button>
+                <button type="button" id="nav-schedule" onclick="switchTab('schedule')" class="flex flex-col items-center justify-center py-1 px-3 text-slate-400 hover:text-amber-600 transition-colors">
+                    <i data-lucide="calendar-days" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[10px] font-bold">Jadwal</span>
+                </button>
+                <button type="button" id="nav-attendance" onclick="switchTab('attendance')" class="flex flex-col items-center justify-center py-1 px-3 text-slate-400 hover:text-amber-600 transition-colors">
+                    <i data-lucide="clipboard-check" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[10px] font-bold">Absensi</span>
+                </button>
+                <button type="button" id="nav-report" onclick="switchTab('report')" class="flex flex-col items-center justify-center py-1 px-3 text-slate-400 hover:text-amber-600 transition-colors">
+                    <i data-lucide="radar" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[10px] font-bold">Rapor</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- LEAVE REQUEST MODAL -->
+        <div id="leave-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-4">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-extrabold text-slate-800 text-base">Form Pengajuan Izin</h3>
+                    <button type="button" onclick="closeLeaveModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="submitLeaveRequest(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Tidak Hadir</label>
+                        <input type="date" id="leave-date" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Alasan Izin</label>
+                        <select id="leave-reason" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                            <option value="Sakit">Sakit</option>
+                            <option value="Acara Keluarga">Acara Keluarga</option>
+                            <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Tambahan</label>
+                        <textarea id="leave-note" rows="2" placeholder="Tulis pesan untuk pelatih..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#04183d] font-extrabold text-xs shadow">
+                        Kirim Izin ke Pelatih
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- HIDDEN PRINT PDF TEMPLATE AREA -->
+        <div id="print-report-area" class="hidden"></div>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast-notification" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-[#04183d] text-amber-300 border border-amber-400/50 px-4 py-2.5 rounded-full shadow-xl text-xs font-bold opacity-0 pointer-events-none transition-opacity duration-300 max-w-[90%] text-center">
+            <span id="toast-text">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION SCRIPT -->
+    <script>
+        const defaultAdminsData = [
+            {
+                id: "COACH-DON@",
+                pass: "admin0802",
+                name: "Coach irwandony",
+                roleLabel: "Head Coach & Super Admin"
+            }
+        ];
+
+        const defaultChildrenData = [
+            {
+                id: "DVA-2026-089",
+                name: "Arkan Pratama",
+                ageGroup: "U-12 Elite Squad",
+                position: "Central Midfielder (CM)",
+                jersey: "#8",
+                avatar: "https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?auto=format&fit=crop&w=200&q=80",
+                parentName: "Bpk. Hendra Pratama",
+                parentPhone: "081234567890",
+                parentPin: "123456",
+                attendanceRate: 92,
+                presentCount: 22,
+                excusedCount: 1,
+                absentCount: 1,
+                avgScore: 8.4,
+                coachName: "Coach Bima Sakti",
+                coachNote: "Arkan menunjukkan peningkatan luar biasa dalam visi bermain dan akurasi umpan terobosan minggu ini. Perlu sedikit meningkatkan stamina untuk sprint di 15 menit terakhir pertandingan.",
+                attendanceHistory: [
+                    { date: "Sabtu, 28 Nov 2026", session: "Matchday Simulation vs Garuda Muda", status: "Hadir", note: "Tepat waktu" },
+                    { date: "Rabu, 25 Nov 2026", session: "Tactical & Ball Mastery", status: "Hadir", note: "Tepat waktu" },
+                    { date: "Sabtu, 21 Nov 2026", session: "Finishing & Set Piece", status: "Izin", note: "Acara keluarga (Izin terkonfirmasi)" },
+                    { date: "Rabu, 18 Nov 2026", session: "Agility & Passing Drill", status: "Hadir", note: "Tepat waktu" },
+                    { date: "Sabtu, 14 Nov 2026", session: "Small Sided Games (5v5)", status: "Hadir", note: "Tepat waktu" }
+                ],
+                reports: {
+                    "Nov 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [8.8, 9.0, 7.9, 8.5, 7.8, 8.6],
+                        previous: [8.2, 8.4, 7.6, 8.0, 7.5, 8.2],
+                        summary: "Perkembangan sangat positif pada kontrol bola di ruang sempit dan pengambilan keputusan cepat.",
+                        focusNextMonth: "Latihan interval sprint & ketahanan fisik babak kedua."
+                    },
+                    "Okt 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [8.2, 8.4, 7.6, 8.0, 7.5, 8.2],
+                        previous: [7.8, 8.0, 7.4, 7.5, 7.2, 7.9],
+                        summary: "Konsisten hadir latihan. Komunikasi dengan rekan lini tengah semakin padu.",
+                        focusNextMonth: "Akurasi long-pass dan transisi bertahan."
+                    },
+                    "Sep 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [7.8, 8.0, 7.4, 7.5, 7.2, 7.9],
+                        previous: [7.5, 7.6, 7.2, 7.0, 7.0, 7.5],
+                        summary: "Adaptasi yang baik di kelompok usia U-12. Semangat berlatih sangat tinggi.",
+                        focusNextMonth: "First touch dan pemindaian area (scanning) sebelum menerima bola."
+                    }
+                }
+            },
+            {
+                id: "DVA-2026-104",
+                name: "Rafa Pratama",
+                ageGroup: "U-9 Academy Grassroots",
+                position: "Right Winger (RW)",
+                jersey: "#11",
+                avatar: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=200&q=80",
+                parentName: "Ibu Rina Wijaya",
+                parentPhone: "081298765432",
+                parentPin: "654321",
+                attendanceRate: 96,
+                presentCount: 23,
+                excusedCount: 1,
+                absentCount: 0,
+                avgScore: 8.1,
+                coachName: "Coach Dimas Anggara",
+                coachNote: "Rafa sangat lincah saat melakukan dribbling 1v1 di sisi sayap. Terus latih penggunaan kaki kiri agar lebih percaya diri saat menusuk ke kotak penalti.",
+                attendanceHistory: [
+                    { date: "Sabtu, 28 Nov 2026", session: "Fun Game & Dribbling Contest", status: "Hadir", note: "Tepat waktu" },
+                    { date: "Rabu, 25 Nov 2026", session: "Coordination & Ball Control", status: "Hadir", note: "Tepat waktu" },
+                    { date: "Sabtu, 21 Nov 2026", session: "Shooting & Finishing", status: "Hadir", note: "Tepat waktu" },
+                    { date: "Rabu, 18 Nov 2026", session: "Speed & Agility Ladder", status: "Izin", note: "Demam ringan" }
+                ],
+                reports: {
+                    "Nov 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [8.4, 7.6, 8.9, 7.5, 8.0, 8.4],
+                        previous: [7.9, 7.2, 8.5, 7.0, 7.8, 8.0],
+                        summary: "Kecepatan akselerasi menjadi senjata utama Rafa. Mulai berani melepas umpan silang.",
+                        focusNextMonth: "Koordinasi kaki lemah (kaki kiri) dan keseimbangan tubuh."
+                    },
+                    "Okt 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [7.9, 7.2, 8.5, 7.0, 7.8, 8.0],
+                        previous: [7.5, 7.0, 8.2, 6.8, 7.5, 7.7],
+                        summary: "Sangat antusias di setiap sesi permainan kecil.",
+                        focusNextMonth: "Kerja sama tim dan melepas bola pada waktu yang tepat."
+                    },
+                    "Sep 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [7.5, 7.0, 8.2, 6.8, 7.5, 7.7],
+                        previous: [7.0, 6.8, 8.0, 6.5, 7.2, 7.5],
+                        summary: "Fondasi kelincahan yang sangat baik untuk usia U-9.",
+                        focusNextMonth: "Kontrol bola dasar menggunakan sol dan punggung kaki."
+                    }
+                }
+            }
+        ];
+
+        const defaultScheduleData = [
+            { id: 1, type: "regular", day: "Rabu, 2 Des 2026", time: "16:00 - 18:00 WIB", title: "Ball Mastery & Passing Progression", field: "Lapangan Sintetis A", coach: "Coach Bima Sakti", tag: "Latihan Rutin" },
+            { id: 2, type: "match", day: "Sabtu, 5 Des 2026", time: "08:00 - 10:30 WIB", title: "Friendly Match: D'Voyage vs Bina Taruna", field: "Stadion Mini D'Voyage", coach: "All Coaching Staff", tag: "Pertandingan Uji Coba" },
+            { id: 3, type: "regular", day: "Minggu, 6 Des 2026", time: "07:30 - 09:30 WIB", title: "Physical Conditioning & Finishing", field: "Lapangan Utama B", coach: "Coach Reza (Fisik)", tag: "Latihan Rutin" },
+            { id: 4, type: "regular", day: "Senin, 7 Des 2026", time: "16:00 - 18:00 WIB", title: "Defensive Shape & Transition", field: "Lapangan Sintetis A", coach: "Coach Bima Sakti", tag: "Latihan Rutin" }
+        ];
+
+        function loadLocalAdmins() {
+            try {
+                const raw = localStorage.getItem('dvoyage_admins');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(defaultAdminsData));
+        }
+
+        function loadLocalChildren() {
+            try {
+                const raw = localStorage.getItem('dvoyage_children');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(defaultChildrenData));
+        }
+
+        function loadLocalSchedules() {
+            try {
+                const raw = localStorage.getItem('dvoyage_schedules');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(defaultScheduleData));
+        }
+
+        let adminsData = loadLocalAdmins();
+        let childrenData = loadLocalChildren();
+        let scheduleData = loadLocalSchedules();
+        let currentAdminIndex = 0;
+
+        function saveToStorage() {
+            try {
+                localStorage.setItem('dvoyage_admins', JSON.stringify(adminsData));
+                localStorage.setItem('dvoyage_children', JSON.stringify(childrenData));
+                localStorage.setItem('dvoyage_schedules', JSON.stringify(scheduleData));
+            } catch (e) {}
+            if (typeof window.__syncCloudPush === 'function') {
+                window.__syncCloudPush(childrenData, scheduleData, adminsData);
+            }
+        }
+
+        function resetDemoData() {
+            localStorage.removeItem('dvoyage_admins');
+            localStorage.removeItem('dvoyage_children');
+            localStorage.removeItem('dvoyage_schedules');
+            adminsData = JSON.parse(JSON.stringify(defaultAdminsData));
+            childrenData = JSON.parse(JSON.stringify(defaultChildrenData));
+            scheduleData = JSON.parse(JSON.stringify(defaultScheduleData));
+            currentAdminIndex = 0;
+            currentChildIndex = 0;
+            saveToStorage();
+            updateLoginAdminHint();
+            renderApp();
+            showToast("Data demo berhasil dikembalikan ke pengaturan awal.");
+        }
+
+        let isLoggedIn = false;
+        let loginRoleSelection = 'parent';
+        let lockedParentPhone = null;
+        let currentRole = 'parent';
+        let currentChildIndex = 0;
+        let currentTab = 'home';
+        let currentAdminSubTab = 'attendance';
+        let currentScheduleFilter = 'all';
+        let currentReportMonth = 'Nov 2026';
+        let radarChartInstance = null;
+
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {}
+        }
+
+        function updateLoginAdminHint() {
+            const primaryAdmin = adminsData[0] || defaultAdminsData[0];
+            const hintId = document.getElementById('login-hint-admin-id');
+            const hintPass = document.getElementById('login-hint-admin-pass');
+            const inputId = document.getElementById('login-admin-id');
+            const inputPass = document.getElementById('login-admin-pass');
+            if (hintId) hintId.textContent = primaryAdmin.id;
+            if (hintPass) hintPass.textContent = primaryAdmin.pass;
+            if (inputId) inputId.value = primaryAdmin.id;
+            if (inputPass) inputPass.value = primaryAdmin.pass;
+        }
+
+        function setLoginRole(role) {
+            loginRoleSelection = role;
+            const tabParent = document.getElementById('tab-login-parent');
+            const tabAdmin = document.getElementById('tab-login-admin');
+            const formParent = document.getElementById('form-login-parent');
+            const formAdmin = document.getElementById('form-login-admin');
+
+            if (role === 'parent') {
+                tabParent.className = "flex-1 py-2.5 text-xs font-bold rounded-lg bg-white text-[#04183d] shadow-sm transition-all flex items-center justify-center gap-1.5";
+                tabAdmin.className = "flex-1 py-2.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5";
+                formParent.classList.remove('hidden');
+                formAdmin.classList.add('hidden');
+            } else {
+                updateLoginAdminHint();
+                tabAdmin.className = "flex-1 py-2.5 text-xs font-bold rounded-lg bg-white text-[#04183d] shadow-sm transition-all flex items-center justify-center gap-1.5";
+                tabParent.className = "flex-1 py-2.5 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-700 transition-all flex items-center justify-center gap-1.5";
+                formAdmin.classList.remove('hidden');
+                formParent.classList.add('hidden');
+            }
+            refreshIcons();
+        }
+
+        function toggleParentPinVisibility() {
+            const input = document.getElementById('login-parent-pin');
+            const icon = document.getElementById('pin-eye-icon');
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                if (icon) icon.setAttribute('data-lucide', 'eye');
+            }
+            refreshIcons();
+        }
+
+        function handleParentLogin(event) {
+            event.preventDefault();
+            const phoneInput = document.getElementById('login-parent-phone').value.trim();
+            const pinInput = document.getElementById('login-parent-pin').value.trim();
+
+            const matchedIndex = childrenData.findIndex(c =>
+                (c.parentPhone === phoneInput || c.id.toLowerCase() === phoneInput.toLowerCase()) &&
+                c.parentPin === pinInput
+            );
+
+            if (matchedIndex !== -1) {
+                currentChildIndex = matchedIndex;
+                lockedParentPhone = childrenData[matchedIndex].parentPhone;
+                isLoggedIn = true;
+                currentRole = 'parent';
+                currentTab = 'home';
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-portal-container').classList.remove('hidden');
+                switchRole('parent');
+                switchTab('home');
+                showToast(`Selamat datang, ${childrenData[matchedIndex].parentName}!`);
+            } else {
+                showToast("Nomor HP / ID atau PIN salah. Coba lagi.");
+            }
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const coachId = document.getElementById('login-admin-id').value.trim().toUpperCase();
+            const pass = document.getElementById('login-admin-pass').value.trim();
+
+            const matchedAdminIndex = adminsData.findIndex(a => a.id.toUpperCase() === coachId && a.pass === pass);
+
+            if (matchedAdminIndex !== -1) {
+                currentAdminIndex = matchedAdminIndex;
+                lockedParentPhone = null;
+                isLoggedIn = true;
+                currentRole = 'admin';
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-portal-container').classList.remove('hidden');
+                switchRole('admin');
+                showToast(`Login berhasil! Selamat datang, ${adminsData[matchedAdminIndex].name}.`);
+            } else {
+                showToast("ID Pelatih atau Kata Sandi salah.");
+            }
+        }
+
+        function logoutApp() {
+            isLoggedIn = false;
+            lockedParentPhone = null;
+            currentRole = 'parent';
+            document.getElementById('main-portal-container').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            updateLoginAdminHint();
+            refreshIcons();
+            showToast("Anda telah keluar dari portal.");
+        }
+
+        function switchRole(role) {
+            if (lockedParentPhone !== null && role === 'admin') {
+                showToast("Akses ditolak: Akun Orang Tua tidak dapat membuka Panel Admin.");
+                return;
+            }
+            currentRole = role;
+            const roleBanner = document.getElementById('role-banner');
+            const bannerText = document.getElementById('role-banner-text');
+            const btnParent = document.getElementById('btn-role-parent');
+            const btnAdmin = document.getElementById('btn-role-admin');
+            const parentView = document.getElementById('parent-portal-view');
+            const adminView = document.getElementById('admin-portal-view');
+            const bottomNav = document.getElementById('parent-bottom-nav');
+
+            if (role === 'parent') {
+                roleBanner.className = "bg-[#04183d] text-white px-4 py-2 flex items-center justify-between text-xs border-b border-amber-500/30";
+                bannerText.textContent = "Mode: Portal Orang Tua";
+                btnParent.className = "px-2.5 py-1 rounded-full font-bold bg-gradient-to-r from-amber-500 to-yellow-500 text-[#04183d] shadow-sm transition-all";
+                btnAdmin.className = "px-2.5 py-1 rounded-full font-semibold text-amber-200 hover:text-white transition-all";
+                parentView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                bottomNav.classList.remove('hidden');
+                renderApp();
+            } else {
+                const activeAdm = adminsData[currentAdminIndex] || adminsData[0];
+                roleBanner.className = "bg-amber-950 text-white px-4 py-2 flex items-center justify-between text-xs border-b border-amber-500/40";
+                bannerText.textContent = `Admin: ${activeAdm ? activeAdm.name : 'Pelatih'}`;
+                btnAdmin.className = "px-2.5 py-1 rounded-full font-bold bg-gradient-to-r from-amber-500 to-yellow-500 text-[#04183d] shadow-sm transition-all";
+                btnParent.className = "px-2.5 py-1 rounded-full font-semibold text-amber-200 hover:text-white transition-all";
+                parentView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                bottomNav.classList.add('hidden');
+                renderApp();
+                renderAdminForms();
+            }
+            refreshIcons();
+        }
+
+        function switchAdminSubTab(subTab) {
+            currentAdminSubTab = subTab;
+            ['attendance', 'report', 'schedule', 'parent', 'admins'].forEach(t => {
+                const btn = document.getElementById(`admin-tab-${t}`);
+                const sec = document.getElementById(`admin-sec-${t}`);
+                if (!btn || !sec) return;
+                if (t === subTab) {
+                    btn.className = "py-2 px-1 text-[10px] font-bold rounded-lg bg-white text-amber-700 shadow-sm transition-all flex items-center justify-center";
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.className = "py-2 px-1 text-[10px] font-bold rounded-lg text-slate-600 hover:text-slate-800 transition-all flex items-center justify-center";
+                    sec.classList.add('hidden');
+                }
+            });
+            refreshIcons();
+        }
+
+        function renderAdminForms() {
+            const child = childrenData[currentChildIndex];
+            if (!child) return;
+            const today = new Date();
+            const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' };
+            const attDateEl = document.getElementById('admin-att-date');
+            if (attDateEl) attDateEl.value = today.toLocaleDateString('id-ID', options);
+
+            const rep = child.reports["Nov 2026"];
+            if (rep) {
+                document.getElementById('score-teknik').value = rep.current[0];
+                document.getElementById('score-passing').value = rep.current[1];
+                document.getElementById('score-kecepatan').value = rep.current[2];
+                document.getElementById('score-taktikal').value = rep.current[3];
+                document.getElementById('score-fisik').value = rep.current[4];
+                document.getElementById('score-mentalitas').value = rep.current[5];
+                document.getElementById('admin-coach-note').value = child.coachNote;
+            }
+
+            document.getElementById('admin-edit-student-label').textContent = child.name;
+            document.getElementById('admin-edit-avatar-preview').src = child.avatar;
+            document.getElementById('admin-edit-avatar-data').value = "";
+            document.getElementById('admin-edit-student-age').value = child.ageGroup || "U-12 Elite Squad";
+            document.getElementById('admin-parent-name').value = child.parentName || "";
+            document.getElementById('admin-parent-phone').value = child.parentPhone || "";
+            document.getElementById('admin-parent-pin').value = child.parentPin || "123456";
+
+            const activeAdm = adminsData[currentAdminIndex] || adminsData[0];
+            if (activeAdm) {
+                document.getElementById('edit-admin-name').value = activeAdm.name;
+                document.getElementById('edit-admin-id').value = activeAdm.id;
+                document.getElementById('edit-admin-pass').value = activeAdm.pass;
+            }
+
+            renderAdminStudentList();
+            renderAdminAccountsList();
+        }
+
+        function handleUpdateCurrentAdmin(event) {
+            event.preventDefault();
+            const activeAdm = adminsData[currentAdminIndex] || adminsData[0];
+            if (!activeAdm) return;
+
+            const newName = document.getElementById('edit-admin-name').value.trim();
+            const newId = document.getElementById('edit-admin-id').value.trim().toUpperCase();
+            const newPass = document.getElementById('edit-admin-pass').value.trim();
+
+            if (newId.length < 3 || newPass.length < 4) {
+                showToast("ID minimal 3 karakter dan sandi minimal 4 karakter!");
+                return;
+            }
+
+            if (adminsData.some((a, idx) => idx !== currentAdminIndex && a.id.toUpperCase() === newId)) {
+                showToast("ID Admin sudah digunakan akun lain!");
+                return;
+            }
+
+            activeAdm.name = newName;
+            activeAdm.id = newId;
+            activeAdm.pass = newPass;
+
+            saveToStorage();
+            updateLoginAdminHint();
+            switchRole('admin');
+            showToast(`Akun Admin diperbarui (${newId})!`);
+        }
+
+        function handleAddNewAdmin(event) {
+            event.preventDefault();
+            const name = document.getElementById('new-admin-name').value.trim();
+            const id = document.getElementById('new-admin-id').value.trim().toUpperCase();
+            const pass = document.getElementById('new-admin-pass').value.trim();
+
+            if (id.length < 3 || pass.length < 4) {
+                showToast("ID minimal 3 karakter dan sandi minimal 4 karakter!");
+                return;
+            }
+
+            if (adminsData.some(a => a.id.toUpperCase() === id)) {
+                showToast("ID Admin tersebut sudah terdaftar!");
+                return;
+            }
+
+            adminsData.push({
+                id: id,
+                pass: pass,
+                name: name,
+                roleLabel: "Academy Coach / Admin"
+            });
+
+            document.getElementById('form-add-new-admin').reset();
+            saveToStorage();
+            renderAdminAccountsList();
+            showToast(`Akun Admin ${name} (${id}) berhasil ditambahkan!`);
+        }
+
+        function deleteAdminAccount(idx) {
+            if (adminsData.length <= 1) {
+                showToast("Minimal harus tersisa 1 akun Admin utama!");
+                return;
+            }
+            if (idx === currentAdminIndex) {
+                showToast("Tidak dapat menghapus akun Admin yang sedang aktif digunakan!");
+                return;
+            }
+            const removed = adminsData.splice(idx, 1)[0];
+            if (currentAdminIndex > idx) currentAdminIndex -= 1;
+            saveToStorage();
+            renderAdminAccountsList();
+            showToast(`Akun Admin ${removed.name} dihapus.`);
+        }
+
+        function renderAdminAccountsList() {
+            const container = document.getElementById('admin-accounts-list');
+            if (!container) return;
+            container.innerHTML = adminsData.map((adm, idx) => {
+                const isCurrent = idx === currentAdminIndex;
+                return `
+                    <div class="p-3 rounded-xl border ${isCurrent ? 'bg-amber-50 border-amber-400' : 'bg-slate-50 border-slate-200'} flex items-center justify-between">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <p class="text-xs font-extrabold text-slate-800 truncate">${adm.name}</p>
+                                ${isCurrent ? '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-[#04183d]">Aktif</span>' : ''}
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">ID: <span class="font-mono font-bold text-slate-700">${adm.id}</span> • Sandi: <span class="font-mono font-bold text-amber-700">${adm.pass}</span></p>
+                        </div>
+                        ${!isCurrent ? `
+                            <button type="button" onclick="deleteAdminAccount(${idx})" class="p-1.5 rounded-lg bg-rose-100 text-rose-600 hover:bg-rose-200 text-xs font-bold ml-2">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        function handlePhotoUpload(inputEl, previewId, hiddenInputId) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 200;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxSize) {
+                            height *= maxSize / width;
+                            width = maxSize;
+                        }
+                    } else {
+                        if (height > maxSize) {
+                            width *= maxSize / height;
+                            height = maxSize;
+                        }
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById(previewId).src = compressedDataUrl;
+                    document.getElementById(hiddenInputId).value = compressedDataUrl;
+                    showToast("Foto anak berhasil dimuat!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderAdminStudentList() {
+            const container = document.getElementById('admin-student-list');
+            if (!container) return;
+            container.innerHTML = childrenData.map((student, idx) => {
+                const isSelected = idx === currentChildIndex;
+                return `
+                    <div onclick="selectStudentFromAdmin(${idx})" class="cursor-pointer p-3 rounded-xl border transition-all flex items-center justify-between ${isSelected ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+                        <div class="flex items-center space-x-2.5 min-w-0">
+                            <img src="${student.avatar}" onerror="this.src='https://placehold.co/100x100/d97706/ffffff?text=DVA'" class="w-9 h-9 rounded-full object-cover border ${isSelected ? 'border-amber-500' : 'border-slate-200'} flex-shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <p class="text-xs font-bold text-slate-800 truncate">${student.name}</p>
+                                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${student.ageGroup.split(' ')[0]}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${student.parentName} • <span class="font-semibold text-amber-700">${student.parentPhone}</span></p>
+                            </div>
+                        </div>
+                        <div class="text-right flex-shrink-0 ml-2">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isSelected ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                ${isSelected ? 'Aktif' : 'Pilih'}
+                            </span>
+                            <p class="text-[10px] text-slate-400 mt-1">PIN: ${student.parentPin}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectStudentFromAdmin(index) {
+            currentChildIndex = index;
+            renderApp();
+            showToast(`Siswa aktif: ${childrenData[index].name}`);
+        }
+
+        function handleAddNewStudent(event) {
+            event.preventDefault();
+            const name = document.getElementById('new-student-name').value.trim();
+            const ageGroup = document.getElementById('new-student-age').value;
+            const position = document.getElementById('new-student-pos').value.trim() || "All-Round Player";
+            const parentName = document.getElementById('new-parent-name').value.trim();
+            const parentPhone = document.getElementById('new-parent-phone').value.trim();
+            const parentPin = document.getElementById('new-parent-pin').value.trim();
+            const customAvatar = document.getElementById('new-student-avatar-data').value;
+
+            if (parentPin.length !== 6 || isNaN(parentPin)) {
+                showToast("PIN harus terdiri dari 6 digit angka!");
+                return;
+            }
+
+            if (childrenData.some(c => c.parentPhone === parentPhone)) {
+                showToast("Nomor HP sudah terdaftar pada siswa lain!");
+                return;
+            }
+
+            const newIdNum = 105 + childrenData.length;
+            const newStudent = {
+                id: `DVA-2026-${newIdNum}`,
+                name: name,
+                ageGroup: ageGroup,
+                position: position,
+                jersey: `#${Math.floor(Math.random() * 89) + 10}`,
+                avatar: customAvatar || `https://placehold.co/200x200/d97706/ffffff?text=${encodeURIComponent(name.substring(0, 2).toUpperCase())}`,
+                parentName: parentName,
+                parentPhone: parentPhone,
+                parentPin: parentPin,
+                attendanceRate: 100,
+                presentCount: 1,
+                excusedCount: 0,
+                absentCount: 0,
+                avgScore: 8.0,
+                coachName: (adminsData[currentAdminIndex] || adminsData[0]).name,
+                coachNote: `Selamat bergabung di D'Voyage Soccer Academy, ${name}! Terus berlatih dengan semangat dan disiplin.`,
+                attendanceHistory: [
+                    { date: "Hari Ini", session: "Sesi Perdana & Assessment Awal", status: "Hadir", note: "Tepat waktu" }
+                ],
+                reports: {
+                    "Nov 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [8.0, 8.0, 8.0, 8.0, 8.0, 8.0],
+                        previous: [7.5, 7.5, 7.5, 7.5, 7.5, 7.5],
+                        summary: "Penilaian awal pemain baru D'Voyage Soccer Academy. Memiliki potensi berkembang sangat baik.",
+                        focusNextMonth: "Penguasaan teknik dasar dan adaptasi taktik tim."
+                    },
+                    "Okt 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [7.5, 7.5, 7.5, 7.5, 7.5, 7.5],
+                        previous: [7.0, 7.0, 7.0, 7.0, 7.0, 7.0],
+                        summary: "Tahap observasi awal.",
+                        focusNextMonth: "Kontrol bola dan passing pendek."
+                    },
+                    "Sep 2026": {
+                        labels: ["Teknik", "Passing", "Kecepatan", "Taktikal", "Fisik", "Mentalitas"],
+                        current: [7.0, 7.0, 7.0, 7.0, 7.0, 7.0],
+                        previous: [6.8, 6.8, 6.8, 6.8, 6.8, 6.8],
+                        summary: "Baseline awal.",
+                        focusNextMonth: "Kebugaran dasar."
+                    }
+                }
+            };
+
+            childrenData.push(newStudent);
+            currentChildIndex = childrenData.length - 1;
+            saveToStorage();
+            document.getElementById('form-add-new-student').reset();
+            document.getElementById('new-student-avatar-preview').src = "https://placehold.co/120x120/fef3c7/b45309?text=Foto";
+            document.getElementById('new-student-avatar-data').value = "";
+            renderApp();
+            showToast(`Siswa ${name} & akun orang tua (${parentPhone}) berhasil ditambahkan!`);
+        }
+
+        function handleAdminParentSave(event) {
+            event.preventDefault();
+            const child = childrenData[currentChildIndex];
+            const pName = document.getElementById('admin-parent-name').value.trim();
+            const pAge = document.getElementById('admin-edit-student-age').value;
+            const pPhone = document.getElementById('admin-parent-phone').value.trim();
+            const pPin = document.getElementById('admin-parent-pin').value.trim();
+            const updatedAvatar = document.getElementById('admin-edit-avatar-data').value;
+
+            if (pPin.length !== 6 || isNaN(pPin)) {
+                showToast("PIN harus terdiri dari 6 digit angka!");
+                return;
+            }
+
+            if (childrenData.some((c, idx) => idx !== currentChildIndex && c.parentPhone === pPhone)) {
+                showToast("Nomor HP sudah dipakai oleh siswa lain!");
+                return;
+            }
+
+            child.parentName = pName;
+            child.ageGroup = pAge;
+            child.parentPhone = pPhone;
+            child.parentPin = pPin;
+            if (updatedAvatar) {
+                child.avatar = updatedAvatar;
+                document.getElementById('admin-edit-avatar-data').value = "";
+            }
+            saveToStorage();
+            renderApp();
+            showToast(`Data & foto untuk ${child.name} berhasil diperbarui!`);
+        }
+
+        function handleAdminAttendance(event) {
+            event.preventDefault();
+            const child = childrenData[currentChildIndex];
+            const session = document.getElementById('admin-att-session').value.trim();
+            const date = document.getElementById('admin-att-date').value.trim();
+            const statusRadio = document.querySelector('input[name="admin-att-status"]:checked');
+            const status = statusRadio ? statusRadio.value : 'Hadir';
+            const note = document.getElementById('admin-att-note').value.trim() || (status === 'Hadir' ? 'Tepat waktu' : '-');
+
+            child.attendanceHistory.unshift({ date, session, status, note });
+
+            if (status === 'Hadir') child.presentCount += 1;
+            else if (status === 'Izin') child.excusedCount += 1;
+            else child.absentCount += 1;
+
+            const total = child.presentCount + child.excusedCount + child.absentCount;
+            child.attendanceRate = Math.round((child.presentCount / total) * 100);
+
+            document.getElementById('admin-att-session').value = '';
+            document.getElementById('admin-att-note').value = '';
+
+            saveToStorage();
+            renderApp();
+            showToast(`Absensi (${status}) untuk ${child.name} tersimpan!`);
+        }
+
+        function handleAdminReport(event) {
+            event.preventDefault();
+            const child = childrenData[currentChildIndex];
+            const rep = child.reports["Nov 2026"];
+
+            const newScores = [
+                parseFloat(document.getElementById('score-teknik').value),
+                parseFloat(document.getElementById('score-passing').value),
+                parseFloat(document.getElementById('score-kecepatan').value),
+                parseFloat(document.getElementById('score-taktikal').value),
+                parseFloat(document.getElementById('score-fisik').value),
+                parseFloat(document.getElementById('score-mentalitas').value)
+            ];
+
+            rep.current = newScores;
+            const sum = newScores.reduce((a, b) => a + b, 0);
+            child.avgScore = parseFloat((sum / newScores.length).toFixed(1));
+            child.coachNote = document.getElementById('admin-coach-note').value.trim();
+            child.coachName = (adminsData[currentAdminIndex] || adminsData[0]).name;
+
+            saveToStorage();
+            renderApp();
+            showToast(`Rapor & Grafik Radar ${child.name} diperbarui!`);
+        }
+
+        function handleAdminSchedule(event) {
+            event.preventDefault();
+            const title = document.getElementById('admin-sched-title').value.trim();
+            const type = document.getElementById('admin-sched-type').value;
+            const day = document.getElementById('admin-sched-day').value.trim();
+            const time = document.getElementById('admin-sched-time').value.trim();
+            const field = document.getElementById('admin-sched-field').value.trim();
+
+            scheduleData.unshift({
+                id: Date.now(),
+                type: type,
+                day: day,
+                time: time,
+                title: title,
+                field: field,
+                coach: (adminsData[currentAdminIndex] || adminsData[0]).name,
+                tag: type === 'match' ? 'Pertandingan Uji Coba' : 'Latihan Rutin'
+            });
+
+            document.getElementById('admin-sec-schedule').reset();
+            saveToStorage();
+            renderApp();
+            showToast("Jadwal latihan baru berhasil diterbitkan!");
+        }
+
+        function renderApp() {
+            if (lockedParentPhone !== null) {
+                const lockedIdx = childrenData.findIndex(c => c.parentPhone === lockedParentPhone);
+                if (lockedIdx !== -1) {
+                    currentChildIndex = lockedIdx;
+                }
+            }
+
+            const child = childrenData[currentChildIndex];
+            if (!child) return;
+
+            const roleBanner = document.getElementById('role-banner');
+            const btnSwitchChild = document.getElementById('btn-switch-child');
+            if (lockedParentPhone !== null) {
+                if (roleBanner) roleBanner.classList.add('hidden');
+                if (btnSwitchChild) btnSwitchChild.classList.add('hidden');
+            } else {
+                if (roleBanner) roleBanner.classList.remove('hidden');
+                if (btnSwitchChild) btnSwitchChild.classList.remove('hidden');
+            }
+
+            document.getElementById('child-avatar').src = child.avatar;
+            document.getElementById('child-name').textContent = child.name;
+            document.getElementById('child-age-group').textContent = child.ageGroup;
+            document.getElementById('child-position').textContent = child.position;
+            document.getElementById('child-jersey').textContent = child.jersey;
+
+            document.getElementById('home-attendance-rate').textContent = `${child.attendanceRate}%`;
+            document.getElementById('home-attendance-sub').textContent = `${child.presentCount} dari ${child.presentCount + child.excusedCount + child.absentCount} sesi hadir`;
+            document.getElementById('home-avg-score').textContent = `${child.avgScore} / 10`;
+            document.getElementById('home-coach-note').textContent = `"${child.coachNote}"`;
+            document.getElementById('home-coach-name').textContent = child.coachName;
+
+            if (scheduleData.length > 0) {
+                document.getElementById('home-next-session-title').textContent = scheduleData[0].title;
+                document.getElementById('home-next-session-time').textContent = `${scheduleData[0].day} • ${scheduleData[0].time}`;
+            }
+
+            renderScheduleList();
+
+            document.getElementById('att-total-percent').textContent = `${child.attendanceRate}%`;
+            document.getElementById('att-progress-bar').style.width = `${child.attendanceRate}%`;
+            document.getElementById('att-present-count').textContent = child.presentCount;
+            document.getElementById('att-excused-count').textContent = child.excusedCount;
+            document.getElementById('att-absent-count').textContent = child.absentCount;
+            renderAttendanceHistory(child.attendanceHistory);
+
+            renderReportView(child);
+
+            if (currentRole === 'admin') {
+                renderAdminForms();
+            }
+
+            refreshIcons();
+        }
+
+        function switchChild() {
+            if (lockedParentPhone !== null) {
+                showToast("Akun Orang Tua hanya terhubung ke 1 profil anak.");
+                return;
+            }
+            currentChildIndex = (currentChildIndex + 1) % childrenData.length;
+            renderApp();
+            showToast(`Menampilkan profil ${childrenData[currentChildIndex].name}`);
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            ['home', 'schedule', 'attendance', 'report'].forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                if (sec) sec.classList.add('hidden');
+                const btn = document.getElementById(`nav-${t}`);
+                if (btn) {
+                    btn.classList.remove('text-amber-600');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            const activeSec = document.getElementById(`section-${tabName}`);
+            if (activeSec) activeSec.classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-amber-600');
+            }
+
+            if (tabName === 'report') {
+                setTimeout(() => {
+                    renderRadarChart(childrenData[currentChildIndex]);
+                }, 50);
+            }
+            refreshIcons();
+        }
+
+        function filterSchedule(type) {
+            currentScheduleFilter = type;
+            ['all', 'regular', 'match'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (!btn) return;
+                if (f === type) {
+                    btn.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-amber-500 to-yellow-500 text-[#04183d] shadow-sm whitespace-nowrap";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap";
+                }
+            });
+            renderScheduleList();
+        }
+
+        function renderScheduleList() {
+            const container = document.getElementById('schedule-list');
+            if (!container) return;
+            const filtered = currentScheduleFilter === 'all'
+                ? scheduleData
+                : scheduleData.filter(item => item.type === currentScheduleFilter);
+
+            container.innerHTML = filtered.map(item => {
+                const isMatch = item.type === 'match';
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border ${isMatch ? 'border-amber-300 bg-amber-50/30' : 'border-slate-100'}">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${isMatch ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">
+                                ${item.tag}
+                            </span>
+                            <span class="text-xs font-semibold text-slate-500">${item.day}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-sm mb-2">${item.title}</h3>
+                        <div class="space-y-1.5 text-xs text-slate-600">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i>
+                                <span>${item.time}</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-600"></i>
+                                <span>${item.field}</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-600"></i>
+                                <span>${item.coach}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        function renderAttendanceHistory(history) {
+            const container = document.getElementById('attendance-history-list');
+            if (!container) return;
+            container.innerHTML = history.map(item => {
+                let badgeClass = "bg-emerald-100 text-emerald-700";
+                let iconName = "check-circle-2";
+                if (item.status === "Izin") {
+                    badgeClass = "bg-amber-100 text-amber-700";
+                    iconName = "alert-circle";
+                } else if (item.status === "Alfa") {
+                    badgeClass = "bg-rose-100 text-rose-700";
+                    iconName = "x-circle";
+                }
+
+                return `
+                    <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between">
+                        <div class="pr-3">
+                            <p class="text-[11px] font-medium text-slate-400">${item.date}</p>
+                            <h4 class="text-xs font-bold text-slate-800 mt-0.5">${item.session}</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">${item.note}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1 flex-shrink-0 ${badgeClass}">
+                            <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
+                            ${item.status}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        function changeReportMonth(month) {
+            currentReportMonth = month;
+            renderReportView(childrenData[currentChildIndex]);
+        }
+
+        function renderReportView(child) {
+            const report = child.reports[currentReportMonth];
+            if (!report) return;
+
+            document.getElementById('report-summary-text').textContent = report.summary;
+            document.getElementById('report-focus-next').textContent = report.focusNextMonth;
+
+            const breakdownEl = document.getElementById('attribute-breakdown-list');
+            breakdownEl.innerHTML = report.labels.map((label, idx) => {
+                const curr = report.current[idx];
+                const prev = report.previous[idx];
+                const diff = (curr - prev).toFixed(1);
+                const isUp = diff >= 0;
+
+                return `
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1">
+                            <span class="font-bold text-slate-700">${label}</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-[11px] font-semibold ${isUp ? 'text-emerald-600' : 'text-rose-500'}">
+                                    ${isUp ? '+' + diff : diff}
+                                </span>
+                                <span class="font-extrabold text-slate-800">${curr}</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div class="bg-gradient-to-r from-amber-500 to-yellow-500 h-2 rounded-full transition-all duration-500" style="width: ${curr * 10}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (currentTab === 'report') {
+                renderRadarChart(child);
+            }
+        }
+
+        function renderRadarChart(child) {
+            const canvas = document.getElementById('radarChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            const ctx = canvas.getContext('2d');
+            const report = child.reports[currentReportMonth];
+
+            if (radarChartInstance) {
+                radarChartInstance.destroy();
+            }
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: report.labels,
+                    datasets: [
+                        {
+                            label: currentReportMonth,
+                            data: report.current,
+                            backgroundColor: 'rgba(217, 119, 6, 0.25)',
+                            borderColor: 'rgb(217, 119, 6)',
+                            pointBackgroundColor: 'rgb(180, 83, 9)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(217, 119, 6)',
+                            borderWidth: 2.5
+                        },
+                        {
+                            label: 'Bulan Lalu',
+                            data: report.previous,
+                            backgroundColor: 'rgba(148, 163, 184, 0.15)',
+                            borderColor: 'rgb(148, 163, 184)',
+                            pointBackgroundColor: 'rgb(148, 163, 184)',
+                            borderDash: [4, 4],
+                            borderWidth: 1.5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 4,
+                            max: 10,
+                            ticks: {
+                                stepSize: 2,
+                                display: false
+                            },
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.8)'
+                            },
+                            angleLines: {
+                                color: 'rgba(226, 232, 240, 0.8)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    family: 'Plus Jakarta Sans',
+                                    size: 11,
+                                    weight: '700'
+                                },
+                                color: '#334155'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function openLeaveModal() {
+            document.getElementById('leave-modal').classList.remove('hidden');
+        }
+
+        function closeLeaveModal() {
+            document.getElementById('leave-modal').classList.add('hidden');
+        }
+
+        function submitLeaveRequest(event) {
+            event.preventDefault();
+            const dateInput = document.getElementById('leave-date').value;
+            const reason = document.getElementById('leave-reason').value;
+            const note = document.getElementById('leave-note').value;
+
+            const child = childrenData[currentChildIndex];
+            const formattedDate = new Date(dateInput).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+
+            child.attendanceHistory.unshift({
+                date: formattedDate,
+                session: "Sesi Latihan Terjadwal",
+                status: "Izin",
+                note: `${reason}${note ? ' - ' + note : ''}`
+            });
+            child.excusedCount += 1;
+
+            const total = child.presentCount + child.excusedCount + child.absentCount;
+            child.attendanceRate = Math.round((child.presentCount / total) * 100);
+
+            saveToStorage();
+            closeLeaveModal();
+            renderApp();
+            showToast("Pengajuan izin berhasil dikirim ke pelatih!");
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const textEl = document.getElementById('toast-text');
+            if (!toast || !textEl) return;
+            textEl.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function printReportPDF() {
+            const btnPdf = document.getElementById('btn-download-pdf');
+            if (btnPdf && btnPdf.disabled) return;
+
+            const child = childrenData[currentChildIndex];
+            const report = child.reports[currentReportMonth];
+            const printArea = document.getElementById('print-report-area');
+
+            if (btnPdf) {
+                btnPdf.disabled = true;
+                btnPdf.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Membuat PDF...</span>`;
+                refreshIcons();
+            }
+
+            let radarImgData = "";
+            const radarCanvas = document.getElementById('radarChart');
+            if (radarCanvas) {
+                try {
+                    radarImgData = radarCanvas.toDataURL('image/png', 1.0);
+                } catch (e) {}
+            }
+
+            const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            const attributeRowsHtml = report.labels.map((label, idx) => {
+                const curr = report.current[idx];
+                const prev = report.previous[idx];
+                const diff = (curr - prev).toFixed(1);
+                const diffStr = diff >= 0 ? `+${diff}` : `${diff}`;
+                let predicate = "Baik";
+                if (curr >= 8.5) predicate = "Sangat Baik (Elite)";
+                else if (curr >= 7.5) predicate = "Baik (Kompetitif)";
+                else predicate = "Cukup (Perlu Latihan)";
+
+                return `
+                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                        <td style="padding: 8px 10px; font-weight: 700; color: #1e293b;">${label}</td>
+                        <td style="padding: 8px 10px; text-align: center; color: #64748b;">${prev.toFixed(1)}</td>
+                        <td style="padding: 8px 10px; text-align: center; font-weight: 800; color: #b45309;">${curr.toFixed(1)}</td>
+                        <td style="padding: 8px 10px; text-align: center; font-weight: 700; color: ${diff >= 0 ? '#059669' : '#e11d48'};">${diffStr}</td>
+                        <td style="padding: 8px 10px; color: #334155;">${predicate}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            printArea.innerHTML = `
+                <div style="font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #0f172a; padding: 24px; max-width: 760px; margin: 0 auto; background: #ffffff;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #b45309; padding-bottom: 14px; margin-bottom: 18px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 52px; height: 52px; background: #04183d; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 2px solid #f59e0b; font-weight: 900; color: #fbbf24; font-size: 22px;">
+                                D'V
+                            </div>
+                            <div>
+                                <h1 style="font-size: 20px; font-weight: 800; color: #04183d; margin: 0; letter-spacing: 0.5px;">D'VOYAGE SOCCER ACADEMY</h1>
+                                <p style="font-size: 11px; color: #b45309; font-weight: 700; margin: 2px 0 0 0; text-transform: uppercase;">Official Player Development Report • Youth Elite Coaching</p>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase;">Periode: ${currentReportMonth}</span>
+                            <p style="font-size: 10px; color: #64748b; margin: 5px 0 0 0;">Dicetak: ${todayStr}</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; margin-bottom: 18px;">
+                        <div style="display: flex; align-items: center; gap: 14px;">
+                            <img src="${child.avatar}" crossorigin="anonymous" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #d97706;">
+                            <div>
+                                <h2 style="font-size: 16px; font-weight: 800; margin: 0; color: #0f172a;">${child.name} <span style="font-size: 12px; color: #b45309;">(${child.jersey})</span></h2>
+                                <p style="font-size: 11px; color: #475569; margin: 2px 0;">ID Anggota: <strong>${child.id}</strong> • Kategori: <strong>${child.ageGroup}</strong></p>
+                                <p style="font-size: 11px; color: #475569; margin: 0;">Posisi Utama: <strong>${child.position}</strong> • Wali: <strong>${child.parentName}</strong></p>
+                            </div>
+                        </div>
+                        <div style="text-align: right; border-left: 1px solid #cbd5e1; padding-left: 16px;">
+                            <p style="font-size: 10px; color: #64748b; text-transform: uppercase; font-weight: 700; margin: 0;">Skor Rata-Rata</p>
+                            <p style="font-size: 22px; font-weight: 800; color: #b45309; margin: 2px 0;">${child.avgScore} <span style="font-size: 12px; color: #64748b;">/ 10</span></p>
+                            <p style="font-size: 11px; font-weight: 700; color: #059669; margin: 0;">Kehadiran: ${child.attendanceRate}%</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 16px; margin-bottom: 18px; align-items: stretch;">
+                        <div style="width: 44%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center; background: #ffffff;">
+                            <h3 style="font-size: 12px; font-weight: 800; color: #1e293b; margin: 0 0 8px 0; text-transform: uppercase;">Grafik Radar Atribut</h3>
+                            ${radarImgData ? `<img src="${radarImgData}" style="width: 210px; height: 210px; object-fit: contain; margin: 0 auto;">` : '<p style="font-size: 11px; color: #94a3b8;">Grafik Evaluasi</p>'}
+                        </div>
+
+                        <div style="width: 56%; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #ffffff;">
+                            <div style="background: #04183d; color: #fbbf24; padding: 8px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase;">
+                                Rincian Penilaian 6 Aspek Pemain
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9; border-bottom: 1px solid #cbd5e1; color: #475569;">
+                                        <th style="padding: 6px 10px; text-align: left;">Aspek</th>
+                                        <th style="padding: 6px 10px; text-align: center;">Lalu</th>
+                                        <th style="padding: 6px 10px; text-align: center;">Kini</th>
+                                        <th style="padding: 6px 10px; text-align: center;">Selisih</th>
+                                        <th style="padding: 6px 10px; text-align: left;">Predikat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${attributeRowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; background: #f8fafc; margin-bottom: 24px;">
+                        <h3 style="font-size: 12px; font-weight: 800; color: #04183d; margin: 0 0 6px 0; text-transform: uppercase;">Evaluasi & Catatan Pelatih Kepala</h3>
+                        <p style="font-size: 11px; color: #334155; line-height: 1.5; margin: 0 0 8px 0;"><strong>Ringkasan Kemajuan:</strong> ${report.summary}</p>
+                        <p style="font-size: 11px; color: #334155; line-height: 1.5; margin: 0 0 8px 0;"><strong>Catatan Khusus:</strong> "${child.coachNote}"</p>
+                        <p style="font-size: 11px; color: #92400e; background: #fef3c7; padding: 6px 10px; border-radius: 6px; margin: 0;"><strong>Target Latihan Bulan Depan:</strong> ${report.focusNextMonth}</p>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 8px; font-size: 11px; color: #475569;">
+                        <div>
+                            <p style="margin: 0;">Rekap Kehadiran Sesi:</p>
+                            <p style="font-weight: 700; color: #0f172a; margin: 2px 0 0 0;">Hadir: ${child.presentCount} • Izin: ${child.excusedCount} • Alfa: ${child.absentCount}</p>
+                        </div>
+                        <div style="text-align: center; width: 190px;">
+                            <p style="margin: 0 0 42px 0;">Mengetahui, Pelatih Kepala</p>
+                            <div style="border-top: 1px solid #0f172a; padding-top: 4px; font-weight: 800; color: #0f172a;">${child.coachName}</div>
+                            <p style="font-size: 10px; color: #64748b; margin: 0;">D'Voyage Soccer Academy</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const safeName = child.name.replace(/[^a-zA-Z0-9]/g, '_');
+            const safeMonth = currentReportMonth.replace(/[^a-zA-Z0-9]/g, '_');
+            const fileName = `Rapor_DVoyage_${safeName}_${safeMonth}.pdf`;
+
+            const restoreBtn = () => {
+                if (btnPdf) {
+                    btnPdf.disabled = false;
+                    btnPdf.innerHTML = `<i data-lucide="printer" class="w-3.5 h-3.5"></i><span>Cetak PDF</span>`;
+                    refreshIcons();
+                }
+            };
+
+            if (typeof html2pdf !== 'undefined') {
+                printArea.classList.remove('hidden');
+                const opt = {
+                    margin: 0.3,
+                    filename: fileName,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().set(opt).from(printArea).save().then(() => {
+                    printArea.classList.add('hidden');
+                    restoreBtn();
+                    showToast(`File ${fileName} berhasil diunduh!`);
+                }).catch(() => {
+                    printArea.classList.add('hidden');
+                    restoreBtn();
+                    try { window.print(); } catch (e) {}
+                });
+            } else {
+                restoreBtn();
+                try { window.print(); } catch (e) {}
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLoginAdminHint();
+            renderApp();
+            refreshIcons();
+        });
+        updateLoginAdminHint();
+        renderApp();
+    </script>
+
+    <!-- ========================================================================= -->
+    <!-- KONEKSI DATABASE CLOUD ONLINE (FIREBASE FIRESTORE REAL-TIME ANTAR HP)    -->
+    <!-- ========================================================================= -->
+    <script type="module">
+        import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // KONFIGURASI PROYEK FIREBASE D'VOYAGE SOCCER ACADEMY
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyD4_nhMcnUpZ868Js0n-5TV1OKWbqzwdMw",
+            authDomain: "dvoyage-academy.firebaseapp.com",
+            projectId: "dvoyage-academy",
+            storageBucket: "dvoyage-academy.firebasestorage.app",
+            messagingSenderId: "572701453806",
+            appId: "1:572701453806:web:71d1c77adaffd78621f2ff"
+        };
+
+        let activeStateDocRef = null;
+        let activeProjectId = "dvoyage-academy";
+
+        function parseFlexibleConfig(rawText) {
+            if (!rawText) return null;
+            try {
+                return JSON.parse(rawText);
+            } catch (e) {
+                try {
+                    const objMatch = rawText.match(/\{[\s\S]*\}/);
+                    if (!objMatch) return null;
+                    const cleaned = objMatch[0]
+                        .replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":')
+                        .replace(/'/g, '"')
+                        .replace(/,\s*}/g, '}');
+                    return JSON.parse(cleaned);
+                } catch (err) {
+                    return null;
+                }
+            }
+        }
+
+        function setAllStatusIndicators(state, labelText, detailText) {
+            const badge = document.getElementById('cloud-sync-badge');
+            const detail = document.getElementById('cloud-sync-detail');
+            const loginStatus = document.getElementById('login-cloud-status');
+            const portalStatus = document.getElementById('portal-cloud-status');
+
+            if (state === 'online') {
+                if (badge) {
+                    badge.textContent = "Online Real-Time";
+                    badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+                }
+                if (loginStatus) {
+                    loginStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span><span>${labelText}</span>`;
+                    loginStatus.className = "font-bold text-emerald-600 flex items-center gap-1";
+                }
+                if (portalStatus) {
+                    portalStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span><span>${labelText}</span>`;
+                    portalStatus.className = "text-emerald-300 font-semibold flex items-center gap-1.5";
+                }
+            } else if (state === 'connecting') {
+                if (badge) {
+                    badge.textContent = "Menyambungkan...";
+                    badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30";
+                }
+                if (loginStatus) {
+                    loginStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse inline-block"></span><span>${labelText}</span>`;
+                    loginStatus.className = "font-bold text-sky-600 flex items-center gap-1";
+                }
+                if (portalStatus) {
+                    portalStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse inline-block"></span><span>${labelText}</span>`;
+                    portalStatus.className = "text-sky-200 font-semibold flex items-center gap-1.5";
+                }
+            } else {
+                if (badge) {
+                    badge.textContent = labelText;
+                    badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30";
+                }
+                if (loginStatus) {
+                    loginStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span><span>${labelText}</span>`;
+                    loginStatus.className = "font-bold text-rose-600 flex items-center gap-1";
+                }
+                if (portalStatus) {
+                    portalStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400 inline-block"></span><span>${labelText}</span>`;
+                    portalStatus.className = "text-rose-300 font-semibold flex items-center gap-1.5";
+                }
+            }
+            if (detail && detailText) detail.textContent = detailText;
+        }
+
+        function applyCloudPayload(data) {
+            if (!data) return;
+            if (data.adminsJson) {
+                try {
+                    const parsed = JSON.parse(data.adminsJson);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        adminsData = parsed;
+                        localStorage.setItem('dvoyage_admins', JSON.stringify(adminsData));
+                        updateLoginAdminHint();
+                    }
+                } catch (e) {}
+            }
+            if (data.childrenJson) {
+                try {
+                    const parsed = JSON.parse(data.childrenJson);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        childrenData = parsed;
+                        localStorage.setItem('dvoyage_children', JSON.stringify(childrenData));
+                    }
+                } catch (e) {}
+            }
+            if (data.schedulesJson) {
+                try {
+                    const parsed = JSON.parse(data.schedulesJson);
+                    if (Array.isArray(parsed)) {
+                        scheduleData = parsed;
+                        localStorage.setItem('dvoyage_schedules', JSON.stringify(scheduleData));
+                    }
+                } catch (e) {}
+            }
+            renderApp();
+        }
+
+        window.forceSyncNow = async function() {
+            if (!activeStateDocRef) {
+                await startCloudBridge();
+                return;
+            }
+            try {
+                showToast("Menyinkronkan data dengan server...");
+                const snap = await getDoc(activeStateDocRef);
+                if (snap.exists()) {
+                    applyCloudPayload(snap.data());
+                    setAllStatusIndicators('online', `Online (${activeProjectId})`, `Data terbaru berhasil dimuat dari server "${activeProjectId}".`);
+                    showToast("Data berhasil disinkronkan dari server!");
+                } else if (typeof window.__syncCloudPush === 'function') {
+                    await window.__syncCloudPush(childrenData, scheduleData, adminsData);
+                }
+            } catch (err) {
+                setAllStatusIndicators('error', 'Izin Firestore Ditolak', `Error: ${err.message}. Pastikan Firestore Rules diubah menjadi allow read, write: if true;`);
+                showToast("Gagal sinkronisasi! Periksa Firestore Rules.");
+            }
+        };
+
+        window.runServerDiagnostic = async function() {
+            const msgBox = document.getElementById('login-diagnostic-msg');
+            if (msgBox) {
+                msgBox.classList.remove('hidden');
+                msgBox.className = "text-[10px] leading-snug p-2 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 font-medium";
+                msgBox.textContent = "Sedang menguji koneksi ke server Google Firebase...";
+            }
+            try {
+                if (!navigator.onLine) {
+                    throw { code: "offline", message: "HP tidak terhubung ke internet." };
+                }
+                if (!activeStateDocRef) {
+                    await startCloudBridge();
+                }
+                if (!activeStateDocRef) {
+                    throw { code: "no-config", message: "Konfigurasi Firebase tidak ditemukan." };
+                }
+                const testSnap = await getDoc(activeStateDocRef);
+                if (testSnap.exists()) {
+                    applyCloudPayload(testSnap.data());
+                    if (msgBox) {
+                        msgBox.className = "text-[10px] leading-snug p-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold";
+                        msgBox.textContent = `SUKSES TERHUBUNG! Server "${activeProjectId}" merespons normal (${childrenData.length} data siswa tersinkron).`;
+                    }
+                    showToast("Koneksi Server Online 100% Berhasil!");
+                } else {
+                    await setDoc(activeStateDocRef, {
+                        childrenJson: JSON.stringify(childrenData),
+                        schedulesJson: JSON.stringify(scheduleData),
+                        adminsJson: JSON.stringify(adminsData),
+                        updatedAt: Date.now()
+                    });
+                    if (msgBox) {
+                        msgBox.className = "text-[10px] leading-snug p-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold";
+                        msgBox.textContent = `SUKSES MEMBUAT DATABASE! Server "${activeProjectId}" siap digunakan.`;
+                    }
+                }
+            } catch (err) {
+                let advice = `Kode Error: ${err.code || 'unknown'} (${err.message || ''}).`;
+                if (err.code === 'permission-denied') {
+                    advice = "PENYEBAB: Firestore Rules masih terkunci! Buka Firebase Console > Firestore Database > tab Rules > ubah menjadi 'allow read, write: if true;' lalu klik Publish.";
+                } else if (err.code === 'not-found' || (err.message && err.message.includes('database'))) {
+                    advice = "PENYEBAB: Database Firestore belum dibuat! Buka Firebase Console > Build > Firestore Database > klik Create Database > pilih Test Mode.";
+                } else if (err.code === 'unavailable' || err.code === 'offline') {
+                    advice = "PENYEBAB: Koneksi internet terputus atau diblokir jaringan/VPN.";
+                }
+                if (msgBox) {
+                    msgBox.className = "text-[10px] leading-snug p-2 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 font-semibold";
+                    msgBox.textContent = advice;
+                }
+            }
+        };
+
+        window.saveAndConnectFirebase = async function() {
+            const textarea = document.getElementById('input-firebase-config-raw');
+            if (!textarea) return;
+            const raw = textarea.value.trim();
+            const parsed = parseFlexibleConfig(raw);
+            if (!parsed || !parsed.apiKey || !parsed.projectId) {
+                showToast("Format firebaseConfig tidak valid! Pastikan ada apiKey & projectId.");
+                return;
+            }
+            localStorage.setItem('dvoyage_custom_firebase', JSON.stringify(parsed, null, 2));
+            showToast("Menghubungkan ke server Firebase...");
+            await startCloudBridge();
+        };
+
+        window.clearCustomFirebaseConfig = async function() {
+            localStorage.removeItem('dvoyage_custom_firebase');
+            const textarea = document.getElementById('input-firebase-config-raw');
+            if (textarea) textarea.value = "";
+            showToast("Kembali menggunakan konfigurasi bawaan akademi...");
+            await startCloudBridge();
+        };
+
+        window.copyConfiguredHtmlForNetlify = function() {
+            const savedRaw = localStorage.getItem('dvoyage_custom_firebase');
+            const parsed = parseFlexibleConfig(savedRaw) || MANUAL_FIREBASE_CONFIG;
+            if (!parsed || !parsed.apiKey) {
+                showToast("Masukkan dan simpan firebaseConfig terlebih dahulu!");
+                return;
+            }
+            const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const replacement = `const MANUAL_FIREBASE_CONFIG = ${JSON.stringify(parsed, null, 12)};`;
+            const updatedHtml = fullHtml.replace(/const MANUAL_FIREBASE_CONFIG\s*=\s*\{[\s\S]*?\};/, replacement);
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = updatedHtml;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("Kode HTML lengkap tersalin! Timpa file index.html Anda & upload ulang ke Netlify.");
+        };
+
+        async function startCloudBridge() {
+            try {
+                let firebaseConfig = null;
+                const savedLocalCfg = localStorage.getItem('dvoyage_custom_firebase');
+
+                if (savedLocalCfg) {
+                    firebaseConfig = parseFlexibleConfig(savedLocalCfg);
+                } else if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey) {
+                    firebaseConfig = MANUAL_FIREBASE_CONFIG;
+                } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                }
+
+                if (!firebaseConfig || !firebaseConfig.apiKey) return;
+                activeProjectId = firebaseConfig.projectId || 'dvoyage-academy';
+
+                setAllStatusIndicators('connecting', 'Menghubungkan Server...', `Menyambungkan ke proyek "${activeProjectId}"...`);
+
+                const existingApps = getApps();
+                for (const oldApp of existingApps) {
+                    await deleteApp(oldApp);
+                }
+
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                // Autentikasi opsional agar tidak memblokir koneksi jika Anonymous Auth belum dinyalakan
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (authErr) {
+                    console.warn("Auth info:", authErr.code);
+                }
+
+                // Jalur dokumen bersama yang tetap & pasti sama di semua HP (Admin maupun Orang Tua)
+                const stateDocRef = doc(db, 'dvoyage_academy_portal', 'main_state');
+                activeStateDocRef = stateDocRef;
+
+                window.__syncCloudPush = async (cData, sData, aData) => {
+                    try {
+                        await setDoc(stateDocRef, {
+                            childrenJson: JSON.stringify(cData),
+                            schedulesJson: JSON.stringify(sData),
+                            adminsJson: JSON.stringify(aData || adminsData),
+                            updatedAt: Date.now()
+                        });
+                        setAllStatusIndicators('online', `Online (${activeProjectId})`, `Terhubung aktif ke server "${activeProjectId}". Semua perubahan tersinkron otomatis ke HP Orang Tua.`);
+                    } catch (writeErr) {
+                        setAllStatusIndicators('error', 'Gagal Tulis Data', `Error Firestore (${writeErr.code}): Buka Firebase Console > Firestore Database > Rules dan ubah menjadi "allow read, write: if true;".`);
+                    }
+                };
+
+                // Ambil data awal segera agar login HP Orang Tua langsung mendapat akun siswa terbaru
+                try {
+                    const initialSnap = await getDoc(stateDocRef);
+                    if (initialSnap.exists()) {
+                        applyCloudPayload(initialSnap.data());
+                        setAllStatusIndicators('online', `Online (${activeProjectId})`, `Terhubung aktif ke server "${activeProjectId}". Data terbaru telah dimuat.`);
+                    } else {
+                        await window.__syncCloudPush(childrenData, scheduleData, adminsData);
+                    }
+                } catch (firstReadErr) {
+                    setAllStatusIndicators('error', 'Izin Firestore Ditolak', `Error baca awal (${firstReadErr.code}): Pastikan Firestore Database sudah dibuat dan Rules diatur ke "allow read, write: if true;".`);
+                }
+
+                // Dengarkan pembaruan real-time secara terus-menerus
+                onSnapshot(stateDocRef, (snapshot) => {
+                    setAllStatusIndicators('online', `Online (${activeProjectId})`, `Terhubung aktif ke server "${activeProjectId}". Sinkronisasi real-time antar HP berjalan.`);
+                    if (snapshot.exists()) {
+                        applyCloudPayload(snapshot.data());
+                    }
+                }, (snapErr) => {
+                    setAllStatusIndicators('error', 'Izin Ditolak', `Gagal baca Firestore (${snapErr.code}): Buka Firebase Console > Firestore > Rules dan ubah menjadi "allow read, write: if true;".`);
+                });
+            } catch (e) {
+                setAllStatusIndicators('error', 'Gagal Koneksi', `Error: ${e.message || "Periksa koneksi internet & konfigurasi Firebase."}`);
+            }
+        }
+
+        startCloudBridge();
+    </script>
+</body>
+</html>
